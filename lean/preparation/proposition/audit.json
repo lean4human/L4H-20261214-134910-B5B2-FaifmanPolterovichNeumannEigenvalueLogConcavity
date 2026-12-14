@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=1 在范围内。n=0 的蕴含式前提为假，和题面以正整数作为索引一致。",
+      "clause": "ambient-quantifiers",
+      "conclusion": "每个题面允许的维数和集合都进入后续矩阵及凹性全称陈述。",
+      "definitions": "Fin n 的 n 个实坐标给出 ℝⁿ，维数约束 0<n 等价于题面的整数 n≥1。",
+      "dependencies": "使用自然数序、有限坐标实空间及凸体定义。",
+      "hypotheses": "对 K 的条件由 neumannConvexBody 给出。对任意正维数逐个量化 K，没有额外的维数上界、中心条件或对称性条件。",
+      "nonvacuity": "对每个 n≥1，单位闭立方体给出合格的 K。例如 n=1 时可取闭区间 [0,1]。",
+      "quantifiers": "每个自然数 n 在 0<n 时进入全称命题。其后全称量化每个 K : Set (Fin n → ℝ)。",
+      "scope_and_credit": "README 第 7 行开头和 Target 第 35–36 行逐字命中，展开论文 §1.1 的 ℝⁿ 中凸体及 §5.3 问题 5.5 的量词。https://arxiv.org/pdf/2607.21539v2#page=39",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "闭区间在 n=1 时为凸体，只要其长度为正。空集和真仿射子空间中的集合均因内部为空而排除。",
+      "clause": "convex-body",
+      "conclusion": "neumannConvexBody 的满足者恰为题面凸体。每个满足者是其内部的闭包，内部是有界、连通的开凸域。",
+      "definitions": "Convex ℝ K、IsCompact K 及 (interior K).Nonempty 的合取依次给出凸、紧及非空内部。有限个实坐标上的乘积拓扑与欧氏拓扑相同。",
+      "dependencies": "有限维拓扑、实凸性以及闭凸集内部的性质。",
+      "hypotheses": "非空内部要求 K 为全维。紧性与凸性允许任意平移，也允许非对称凸体。",
+      "nonvacuity": "任意正半径闭球满足三项条件，平移到任意中心后仍满足。",
+      "quantifiers": "条件对每个已量化的 K 判定，在其被变形之前适用。",
+      "scope_and_credit": "README 第 19 行首句和 Target 第 6–7 行逐字命中，对应论文 §1.1 的定义和问题 5.5 对 K 的条件。https://arxiv.org/pdf/2607.21539v2#page=39",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "dᵢ 可重复、可等于一，也可在一的两侧。所有 dᵢ=1 时覆盖 P=I。特征值为零被正定性排除。",
+      "clause": "positive-definite-matrix",
+      "conclusion": "原问若对每个 P 成立，则覆盖每个 Lean 参数组。Lean 若成立，取任意 P 的正交谱分解便得到原问在该 P 的断言。",
+      "definitions": "方阵 UᵀU=I 意味着 U 可逆且 U⁻¹=Uᵀ。构造 P=U diag(d) Uᵀ 得到实对称矩阵，对任意非零 x，二次型为 Σᵢ dᵢ(Uᵀx)ᵢ²>0。任意实对称正定 P 由谱定理具有这样的表示。",
+      "dependencies": "实对称矩阵的正交谱定理、方阵的左逆及二次型。",
+      "hypotheses": "每个 dᵢ>0，故 det P 是这些分量的正乘积。可以选任意正的乘积，例如取首分量为任意正数、其余分量为一。对 K 只沿用凸体条件。",
+      "nonvacuity": "U=I 且 dᵢ=2 给出行列式为 2ⁿ 的合格矩阵，也可与不以原点为中心的凸体配对。",
+      "quantifiers": "对每个允许的 n 和 K，Lean 全称量化所有实方阵 U 及所有实向量 d，再用正交性和逐分量正性筛选。",
+      "scope_and_credit": "README 第 19 行的行列式、重心和谱分解说明与 Target 第 35–38 行均逐字命中。论文问题 5.5 的量词允许任意正定 P，邻近的 SL(n) 条件用于前文适当性陈述。https://arxiv.org/pdf/2607.21539v2#page=39",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t=0 时所有谱幂等于一。负 t 仍定义并允许收缩或扩张。重特征值的谱幂在整个相应特征空间乘同一标量。",
+      "clause": "spectral-power",
+      "conclusion": "Lean 作用的集合像逐点等于题面 PᵗK。其内部等于原内部在同一作用下的像。",
+      "definitions": "先算 Uᵀx，然后将第 i 个坐标乘上 Real.rpow (d i) t，最后左乘 U。所得为 Pᵗx，按特征空间定义的谱幂只依赖 P。目标末行的集合像取遍 K 中的每个 x。",
+      "dependencies": "正实数幂、矩阵向量乘法和可逆线性映射的拓扑性质。",
+      "hypotheses": "底数均正，所以任意实幂为正，作用的逆是把 t 改成 −t 的作用。线性同胚保留紧性、凸性及非空内部。",
+      "nonvacuity": "n=1、K=[0,1]、d=2 时得到 [0,2ᵗ]，显示该路径确随实参数变化。",
+      "quantifiers": "给定任一允许的 U、d，对每个 t∈ℝ 和每个 x∈ℝⁿ 都计算谱幂作用。",
+      "scope_and_credit": "README 第 19 行末句和 Target 第 9–12 行逐字命中，目标第 41 行进一步使用集合像。对应问题 5.5 的 PᵗK。https://arxiv.org/pdf/2607.21539v2#page=39",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "边界允许有角，例如方形。t=0 时使用原凸体的内部，n=1 时使用开区间。",
+      "clause": "neumann-domain",
+      "conclusion": "计算对象为 Ω=int(PᵗK) 上的首个正 Neumann 特征值。连通性保证零特征空间由常数组成。",
+      "definitions": "集合像记号表示整个闭凸体的线性像，interior 给出 Laplace 算子的开放定义域。Target 第 28–31 行用弱 Neumann 谱的 Rayleigh 表征赋值。",
+      "dependencies": "可逆线性像的开集性质、有界凸域的边界正则性及 Neumann 变分原理。",
+      "hypotheses": "正定谱幂可逆，所得集合仍有非空内部。其开凸内部有界且连通，作为全维有界凸域具有 Lipschitz 边界。",
+      "nonvacuity": "以 [0,1] 和恒等矩阵为例，开放域为 (0,1)，首个正 Neumann 特征值为 π²。",
+      "quantifiers": "对每个合格参数组及每个实数 t，将变形后凸体的内部传给特征值定义。",
+      "scope_and_credit": "README 第 21 行的前两句和 Target 第 40–41 行逐字命中。论文 §5.3 明定观察量为首个非零 Neumann 特征值。https://arxiv.org/pdf/2607.21539v2#page=39",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零函数与常数无法同时满足正质量和均值零。非空内部和 Poincaré 不等式保证该下确界为正，因此目标的实对数对应普通正值对数。",
+      "clause": "rayleigh-infimum",
+      "conclusion": "全空间 C¹ 测试的限制给出一个 H¹ 测试子集，故 Lean 下确界至少为 H¹ 下确界。反向取任意合格 H¹ 测试，先延拓到全空间，再以全空间光滑函数在 H¹ 中逼近。逼近函数限制到 Ω 后减去其 Ω 平均值，仍为全空间光滑函数的限制。减去的均值趋于零，H¹ 收敛保持。质量趋于正的极限，因而最终为正，能量和质量同时收敛，Rayleigh 商趋向原商。Lean 下确界因此至多为每个 H¹ 测试的商。两下确界相等，弱 Neumann 变分原理识别为 μ₁。",
+      "definitions": "在有限实坐标中，volume 是标准坐标 Lebesgue 测度，neumannCoordinateVector 给出第 i 个标准基向量，fderiv 在它上的取值是对应偏导。积分中的偏导平方和是欧氏梯度范数平方。对 C¹ 测试函数，限制后的经典偏导即弱偏导。",
+      "dependencies": "有界 Lipschitz 域的 H¹ 延拓、全空间光滑逼近、偏导的限制、均值零 Poincaré 不等式和 Rellich 紧嵌入支持自伴弱 Neumann 问题的 Rayleigh 表征。紧嵌入及均值零条件给出第一个正本征值。",
+      "hypotheses": "Ω 是有界连通的全维凸开集，具有 Lipschitz 边界且 0<|Ω|<∞。全空间 C¹ 函数及其导数在 Ω 的紧闭包上有界，故限制属于 H¹。加减常数不改变其导数。题面的正平方质量排除了 H¹ 零函数。",
+      "nonvacuity": "任取一个坐标函数并减去其在 Ω 上的均值。该函数在包含开球的 Ω 上非常值，平方质量严格为正，能量有限。商集合非空且由 Poincaré 不等式给出正下界。",
+      "quantifiers": "对固定 Ω，sInf 取全部由一个实值全空间 C¹ 函数产生、满足均值零且平方质量为正的商。题面允许 Ω 上所有相应的 H¹ 函数。",
+      "scope_and_credit": "README 第 23–25 行和 Target 第 14–31 行逐字命中。这一等价说明给出被冻结的特征值表示，论证的是定义的对应关系。对应论文问题 5.5 中的 μ₁。https://arxiv.org/pdf/2607.21539v2#page=39",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "端点权重、相同参数或恒等矩阵给出等号。单位方形配 P=diag(e,e⁻¹) 时，边长为 eᵗ、e⁻ᵗ，分离变量给出 μ₁=π² exp(−2|t|)。其对数在零点两侧分别仿射，同侧不同参数亦能取等。",
+      "clause": "log-concavity",
+      "conclusion": "把权重代为 1−s、s 便得到 README 的大于等于式。反向将任意合法 a、b 还原为 s=b 得同一断言，适用于每个题面允许的 n、K、P。",
+      "definitions": "对 F(t)=log μ₁(PᵗK)，凹性要求 aF(t₀)+bF(t₁)≤F(at₀+bt₁)。域 Set.univ 自动凸，Lean 的实数标量作用在这里就是乘法。由于特征值为正，对数凹性等价于这一凹性式。",
+      "dependencies": "依赖正的首个 Neumann 特征值、矩阵谱幂与 Mathlib 的 ConcaveOn 定义。方形边界样例使用矩形 Neumann 谱的分离变量。",
+      "hypotheses": "只使用 n>0、凸体条件、正交性和正谱。两参数可相等，也可为任意实数，权重可为零或一。",
+      "nonvacuity": "方形配上述矩阵，取 t₀=−1、t₁=1、s=1/2 时得到严格的凹性不等式，端点对数平均值比中点低 2。",
+      "quantifiers": "ConcaveOn 在 Set.univ 上对任意两个实数 t₀、t₁ 及任意两项非负权重 a、b 且 a+b=1 给出比较。令 s=b 得 a=1−s，并且恰有 s∈[0,1]。",
+      "scope_and_credit": "README 第 5–11 行和 Target 第 34–41 行逐字命中。论文第 39 页的方形评注由 Dmitry Faifman 和 Iosif Polterovich 作出，其结论涉及严格性。https://arxiv.org/pdf/2607.21539v2#page=39",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "08833f5cdceedd2c72b5d103000e9f66e4fe2c5acd6a0d4b4344417a3115170a",
+  "repository": "lean4human/L4H-20261214-134910-B5B2-FaifmanPolterovichNeumannEigenvalueLogConcavity",
+  "reviewer_operation": "site-review-A6tcoptx7W6bjK2_DHG9uD3j2SkAuGGXnKCYUB0JKrM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-134910-B5B2-FaifmanPolterovichNeumannEigenvalueLogConcavity。审核坐标为修订 1、提交 a891b1a42f9bfdb06a3c8b44c4138c5b6dc2b1eb、Target SHA-256 cdc67112b860992a61bc2d64ff6366efbb5365499c7034f73a3a8864891084d4。review-context.json 与审核回执正文一致，管理详情记录同一题号、修订及固定提交。冻结 README 第 1、5–11、15、19–25 行与登记和生产实施请求中相应的英文题名、原问、来源和假设逐字相同。登记和生产实施请求的两种语言文本、引文与归功字段相同。冻结 Target 与实施目录 Target、生产请求及登记解码后的 Lean 文本逐字节相同，含末尾换行。生产实施请求的 SHA-256 为 baa9ad26846bcfb3daa1027c20940fff83c341da125338ea66cd9d894665a7d3，与前次评审回执一致。下列证据对的每个片段均在对应冻结文件中连续逐字命中。\n\n固定 PDF 的 SHA-256 为 ce81d370d53748bf2eecd03dc5f4f7ce07e6344f7d918712ab9e839834a8b7b2。直接抽取 PDF 首页确认印刷署名和 arXiv 版本日期，直接抽取 PDF 第 39 页确认印刷页码和 §5.3 的问句。固定文本第 2012–2013 行跨行原问合并断行并按 KaTeX 转写为 “Is it true that $t\\mapsto\\mu_1(P^t K)$ is log-concave, whenever $K$ is a convex body and $P$ positive definite?”，与 README 第 5 行相同。第 2015 行紧接 “The example of the square shows that it need not be strictly log-concave.”。§1.1 第 77–79 行给出凸体定义，§2.1 第 251–255 行使用实对称正定锥。§5.3 在问句前用 SL(n) 与 P≠I 陈述直径及特征值倒数的适当性，问题 5.5 的自身条件是凸体与正定矩阵。前一节的问题 5.3 使用高斯测度且规定零重心，问题 5.6 询问最优位置的唯一性。问题 5.5 的普通凹性覆盖全实轴及题面列出的全部参数。https://arxiv.org/pdf/2607.21539v2#page=1 https://arxiv.org/pdf/2607.21539v2#page=39\n\n论文首页、README 第 15 行、登记的 targetRegistration.authors 和引文 origin.proposers 均指向 Dmitry Faifman 与 Iosif Polterovich。文献 DOI 为 10.48550/arXiv.2607.21539。登记采用 open-as-of，日期 2026-08-05，定位于问题 5.5 的印刷及 PDF 第 39 页。两位作者的方形评注与问句同页，归功范围是严格性观察。论文 §5.3 提到的 Szegő–Weinberger 不等式给出定体积域上的上界背景，论文定理 1.1 给出首个 Dirichlet 特征值的对数凸性背景。此次提供的材料中未见对问题 5.5 全称陈述的文献证明或反例。https://arxiv.org/pdf/2607.21539v2#page=1 https://arxiv.org/pdf/2607.21539v2#page=39\n\n证据的 proposal 与 audit 使用指定 Daugherty 猜想 6.2 请求中的字段和取值形式。随该请求保留的 HTTP 200 审核响应和同坐标回读显示已提交到修订 2，配套披露回执显示 accepted。该提交脚本从本地证据读取 proposal 与 audit，并在组装审核请求时附加坐标与代理披露。本次核验依据固定文献、静态数学语义和本地回执。",
+  "source_digest": "b700b6fefe822e7bd87b7bfaf4611d23edc78ddc837c1b2d4eaa5e0830e91fb7",
+  "target_id": "proposition"
+}
