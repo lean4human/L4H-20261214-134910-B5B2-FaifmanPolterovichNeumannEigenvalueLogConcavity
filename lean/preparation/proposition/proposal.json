@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 1$, every convex body $K\\subseteq\\mathbb{R}^n$",
+      "id": "ambient-quantifiers",
+      "lean_fragment": "  ∀ (n : ℕ), 0 < n →\n    ∀ (K : Set (Fin n → ℝ)), neumannConvexBody K →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A convex body is a compact convex set with nonempty interior.",
+      "id": "convex-body",
+      "lean_fragment": "private def neumannConvexBody {n : ℕ} (K : Set (Fin n → ℝ)) : Prop :=\n  Convex ℝ K ∧ IsCompact K ∧ (interior K).Nonempty",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The determinant of $P$ may be any positive number, and $K$ may have any barycenter. Write $P=U\\operatorname{diag}(d_i)U^{\\mathsf{T}}$, with $U$ orthogonal and every $d_i>0$.",
+      "id": "positive-definite-matrix",
+      "lean_fragment": "  ∀ (n : ℕ), 0 < n →\n    ∀ (K : Set (Fin n → ℝ)), neumannConvexBody K →\n      ∀ (U : Matrix (Fin n) (Fin n) ℝ) (d : Fin n → ℝ),\n        U.transpose * U = 1 → (∀ i, 0 < d i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $t\\in\\mathbb{R}$, the spectral power is $P^t=U\\operatorname{diag}(d_i^t)U^{\\mathsf{T}}$ and the deformed body is $P^t K=\\{P^t x\\mid x\\in K\\}$.",
+      "id": "spectral-power",
+      "lean_fragment": "/-- The action of the real power of `U diag(d) Uᵀ` in spectral coordinates. -/\nprivate noncomputable def neumannMatrixPowerAction {n : ℕ} (U : Matrix (Fin n) (Fin n) ℝ)\n    (d : Fin n → ℝ) (t : ℝ) (x : Fin n → ℝ) : Fin n → ℝ :=\n  U.mulVec (fun i => Real.rpow (d i) t * (U.transpose.mulVec x) i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a convex body $L$, set $\\Omega=\\operatorname{int}(L)$. Then $\\mu_1(L)$ is the smallest positive eigenvalue of $-\\Delta$ on $\\Omega$ with weak Neumann boundary conditions.",
+      "id": "neumann-domain",
+      "lean_fragment": "            Real.log (firstNonzeroNeumannEigenvalue\n              (interior (neumannMatrixPowerAction U d t '' K))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mu_1(L)=\\inf_{\\substack{u\\in H^1(\\Omega),\\ \\int_\\Omega u\\,dx=0\\\\\\int_\\Omega u^2\\,dx>0}}\\frac{\\int_\\Omega |\\nabla u|_2^2\\,dx}{\\int_\\Omega u^2\\,dx}.\n$$",
+      "id": "rayleigh-infimum",
+      "lean_fragment": "private noncomputable def neumannCoordinateVector {n : ℕ} (i : Fin n) : Fin n → ℝ :=\n  fun j => if j = i then 1 else 0\n\nprivate noncomputable def neumannSquaredMass {n : ℕ} (Ω : Set (Fin n → ℝ))\n    (u : (Fin n → ℝ) → ℝ) : ℝ :=\n  ∫ x in Ω, (u x) ^ 2 ∂volume\n\nprivate noncomputable def neumannDirichletEnergy {n : ℕ} (Ω : Set (Fin n → ℝ))\n    (u : (Fin n → ℝ) → ℝ) : ℝ :=\n  ∫ x in Ω, (∑ i : Fin n, (fderiv ℝ u x (neumannCoordinateVector i)) ^ 2) ∂volume\n\n/-- The mean-zero Rayleigh infimum on a bounded convex domain.\nRestrictions of globally C¹ functions give the same infimum as H¹ tests\nby Sobolev extension, smooth approximation, and subtraction of the mean. -/\nprivate noncomputable def firstNonzeroNeumannEigenvalue {n : ℕ} (Ω : Set (Fin n → ℝ)) : ℝ :=\n  sInf {r : ℝ | ∃ u : (Fin n → ℝ) → ℝ,\n    ContDiff ℝ 1 u ∧ (∫ x in Ω, u x ∂volume) = 0 ∧ 0 < neumannSquaredMass Ω u ∧\n      r = neumannDirichletEnergy Ω u / neumannSquaredMass Ω u}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that $t\\mapsto\\mu_1(P^t K)$ is log-concave, whenever $K$ is a convex body and $P$ positive definite?\n\nFor every integer $n\\ge 1$, every convex body $K\\subseteq\\mathbb{R}^n$, and every real symmetric positive definite $n\\times n$ matrix $P$, does the following inequality hold for all $t_0,t_1\\in\\mathbb{R}$ and all $s\\in[0,1]$?\n\n$$\n\\log\\mu_1(P^{(1-s)t_0+s t_1}K)\\ge (1-s)\\log\\mu_1(P^{t_0}K)+s\\log\\mu_1(P^{t_1}K).\n$$",
+      "id": "log-concavity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    ∀ (K : Set (Fin n → ℝ)), neumannConvexBody K →\n      ∀ (U : Matrix (Fin n) (Fin n) ℝ) (d : Fin n → ℝ),\n        U.transpose * U = 1 → (∀ i, 0 < d i) →\n          ConcaveOn ℝ Set.univ (fun t : ℝ =>\n            Real.log (firstNonzeroNeumannEigenvalue\n              (interior (neumannMatrixPowerAction U d t '' K))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a891b1a42f9bfdb06a3c8b44c4138c5b6dc2b1eb",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement records the full question for every positive dimension, convex body and positive definite deformation. It uses spectral powers to describe the path and the mean-zero Rayleigh quotient to define the first positive Neumann eigenvalue.",
+      "credit": "Dmitry Faifman and Iosif Polterovich posed Question 5.5 in The Faber–Krahn position of convex bodies and Gaussian measure inequalities. In the sentence following the question, they point to the square as an example where strict log-concavity can fail.",
+      "motivation": "The paper proves log-convexity of the first Dirichlet eigenvalue under positive definite deformations. The Neumann question asks whether the first positive eigenvalue is log-concave along the same paths. That would bound the eigenvalue at each intermediate time from below by the weighted geometric mean of its endpoint values.",
+      "statement": "Is it true that $t\\mapsto\\mu_1(P^t K)$ is log-concave, whenever $K$ is a convex body and $P$ positive definite?\n\nFor every integer $n\\ge 1$, every convex body $K\\subseteq\\mathbb{R}^n$, and every real symmetric positive definite $n\\times n$ matrix $P$, does the following inequality hold for all $t_0,t_1\\in\\mathbb{R}$ and all $s\\in[0,1]$?\n\n$$\n\\log\\mu_1(P^{(1-s)t_0+s t_1}K)\\ge (1-s)\\log\\mu_1(P^{t_0}K)+s\\log\\mu_1(P^{t_1}K).\n$$",
+      "title": "Log-concavity of the first nonzero Neumann eigenvalue under positive definite deformations (Faifman–Polterovich, Question 5.5)"
+    },
+    "zh": {
+      "contribution": "Lean 陈述保留了原问对正维数、凸体和正定变形的全称范围。它用谱实幂表示变形路径，并用均值为零的 Rayleigh 商定义首个正 Neumann 特征值。",
+      "credit": "Dmitry Faifman 和 Iosif Polterovich 在《The Faber–Krahn position of convex bodies and Gaussian measure inequalities》中提出问题 5.5，随后以方形为例指出严格对数凹性可能失效。",
+      "motivation": "论文证明了首个 Dirichlet 特征值沿正定变形的对数凸性。Neumann 原问考察首个正特征值沿同类路径是否对数凹。若成立，中间参数处的特征值至少等于两端特征值的加权几何平均。",
+      "statement": "若 $K$ 是凸体且 $P$ 是正定矩阵，函数 $t\\mapsto\\mu_1(P^t K)$ 是否对数凹？\n\n对每个正整数 $n\\ge 1$、每个凸体 $K\\subseteq\\mathbb{R}^n$、每个 $n\\times n$ 实对称正定矩阵 $P$、任意 $t_0,t_1\\in\\mathbb{R}$ 和任意 $s\\in[0,1]$，下式是否成立？\n\n$$\n\\log\\mu_1(P^{(1-s)t_0+s t_1}K)\\ge (1-s)\\log\\mu_1(P^{t_0}K)+s\\log\\mu_1(P^{t_1}K).\n$$",
+      "title": "正定变形下首个非零 Neumann 特征值的对数凹性（Faifman–Polterovich 问题 5.5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-134910-B5B2-FaifmanPolterovichNeumannEigenvalueLogConcavity",
+  "review_scope": {
+    "boundary_cases": "维数一在题面和目标的范围内。t=0 给出原凸体，P=I 给出常值路径。s=0、s=1 或两个参数相等时凹性比较取等。方形例子也能在不同的参数上取等。",
+    "correspondence": {
+      "conclusion": "沿每个正定变形路径，首个正 Neumann 特征值的自然对数在全实轴上凹，凹性不等式允许等号。",
+      "correspondence": "谱定理给出矩阵量化的双向覆盖。正谱实幂定义线性同胚。凸域上的 Sobolev 延拓、光滑逼近和减均值给出 Rayleigh 测试空间的两向下确界比较。Lean 在全实轴上的两个非负且和为一的权重分别对应题面的 1−s 和 s。",
+      "definitions": "凸体是具有非空内部的紧凸集。取任意实对称正定矩阵的谱实幂作用于凸体，再取像的内部。以该域的均值零 Rayleigh 下确界表示首个正 Neumann 特征值。",
+      "hypotheses": "任意正整数维数、任意凸体、任意实对称正定矩阵以及任意两个实参数和闭单位区间内的插值权重。允许任意重心、任意正行列式和恒等矩阵。",
+      "reviewer": "site-review-A6tcoptx7W6bjK2_DHG9uD3j2SkAuGGXnKCYUB0JKrM",
+      "scope": "本地冻结稿、登记快照、生产实施件和指定版本论文的静态语义及归功核对。开放记录的证据日期为论文第二版发布日期。审计判断的是题面和登记目标的对应关系。",
+      "source_statement": "Dmitry Faifman 和 Iosif Polterovich 合著论文 The Faber–Krahn position of convex bodies and Gaussian measure inequalities，arXiv:2607.21539v2，2026 年 8 月 5 日，§5.3 问题 5.5，印刷及 PDF 第 39 页。冻结 README 第 5 行转写原问，第 7–11 行展开它的量词与不等式。https://arxiv.org/pdf/2607.21539v2#page=39"
+    },
+    "dependencies": "冻结目标导入 Mathlib。语义对应使用实对称矩阵谱定理、正实数幂、欧氏坐标微分及 Lebesgue 测度，以及有界连通 Lipschitz 域上的 Sobolev 延拓、光滑逼近、Poincaré 不等式、紧嵌入和弱 Neumann 谱的变分表征。",
+    "domains": "Fin n → ℝ 逐坐标表示正整数维实欧氏空间。K 为全维紧凸集，U 为实正交方阵，d 为所有分量均正的实特征值向量。对任意实数 t，正定谱幂像的内部是有界连通的 Lipschitz 域。",
+    "nonvacuity": "单位闭立方体和单位矩阵在每个正维数都满足假设。任取一个坐标，减去它在变形域上的平均值可得到正平方质量的 C¹ 测试函数。区间长度按标量伸缩时，首个正特征值的对数为仿射函数。",
+    "preparer": "site-publication-a891b1a42f9bfdb06a3c8b44c4138c5b6dc2b1eb",
+    "reviewer": "site-review-A6tcoptx7W6bjK2_DHG9uD3j2SkAuGGXnKCYUB0JKrM",
+    "source_sha256": "b700b6fefe822e7bd87b7bfaf4611d23edc78ddc837c1b2d4eaa5e0830e91fb7",
+    "target_digest": "cdc67112b860992a61bc2d64ff6366efbb5365499c7034f73a3a8864891084d4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitry Faifman",
+      "Iosif Polterovich"
+    ],
+    "locator": "§5.3 “The first nonzero Neumann eigenvalue”, Question 5.5, printed and PDF p. 39.",
+    "path": "README.md",
+    "prior_credit": "Dmitry Faifman and Iosif Polterovich posed Question 5.5. Immediately after the question on p. 39 they write, “The example of the square shows that it need not be strictly log-concave.” Their observation concerns strict log-concavity.\nDmitry Faifman 与 Iosif Polterovich 提出问题 5.5，并在第 39 页紧接问句指出，方形的例子表明函数未必严格对数凹。这条评注针对严格性。",
+    "revision": "a891b1a42f9bfdb06a3c8b44c4138c5b6dc2b1eb",
+    "sha256": "b700b6fefe822e7bd87b7bfaf4611d23edc78ddc837c1b2d4eaa5e0830e91fb7"
+  },
+  "source_digest": "b700b6fefe822e7bd87b7bfaf4611d23edc78ddc837c1b2d4eaa5e0830e91fb7",
+  "sources": {
+    "README.md": {
+      "sha256": "b700b6fefe822e7bd87b7bfaf4611d23edc78ddc837c1b2d4eaa5e0830e91fb7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Set\nopen scoped BigOperators\n\nprivate def neumannConvexBody {n : ℕ} (K : Set (Fin n → ℝ)) : Prop :=\n  Convex ℝ K ∧ IsCompact K ∧ (interior K).Nonempty\n\n/-- The action of the real power of `U diag(d) Uᵀ` in spectral coordinates. -/\nprivate noncomputable def neumannMatrixPowerAction {n : ℕ} (U : Matrix (Fin n) (Fin n) ℝ)\n    (d : Fin n → ℝ) (t : ℝ) (x : Fin n → ℝ) : Fin n → ℝ :=\n  U.mulVec (fun i => Real.rpow (d i) t * (U.transpose.mulVec x) i)\n\nprivate noncomputable def neumannCoordinateVector {n : ℕ} (i : Fin n) : Fin n → ℝ :=\n  fun j => if j = i then 1 else 0\n\nprivate noncomputable def neumannSquaredMass {n : ℕ} (Ω : Set (Fin n → ℝ))\n    (u : (Fin n → ℝ) → ℝ) : ℝ :=\n  ∫ x in Ω, (u x) ^ 2 ∂volume\n\nprivate noncomputable def neumannDirichletEnergy {n : ℕ} (Ω : Set (Fin n → ℝ))\n    (u : (Fin n → ℝ) → ℝ) : ℝ :=\n  ∫ x in Ω, (∑ i : Fin n, (fderiv ℝ u x (neumannCoordinateVector i)) ^ 2) ∂volume\n\n/-- The mean-zero Rayleigh infimum on a bounded convex domain.\nRestrictions of globally C¹ functions give the same infimum as H¹ tests\nby Sobolev extension, smooth approximation, and subtraction of the mean. -/\nprivate noncomputable def firstNonzeroNeumannEigenvalue {n : ℕ} (Ω : Set (Fin n → ℝ)) : ℝ :=\n  sInf {r : ℝ | ∃ u : (Fin n → ℝ) → ℝ,\n    ContDiff ℝ 1 u ∧ (∫ x in Ω, u x ∂volume) = 0 ∧ 0 < neumannSquaredMass Ω u ∧\n      r = neumannDirichletEnergy Ω u / neumannSquaredMass Ω u}\n\n/-- Faifman–Polterovich, arXiv:2607.21539v2, Question 5.5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    ∀ (K : Set (Fin n → ℝ)), neumannConvexBody K →\n      ∀ (U : Matrix (Fin n) (Fin n) ℝ) (d : Fin n → ℝ),\n        U.transpose * U = 1 → (∀ i, 0 < d i) →\n          ConcaveOn ℝ Set.univ (fun t : ℝ =>\n            Real.log (firstNonzeroNeumannEigenvalue\n              (interior (neumannMatrixPowerAction U d t '' K))))\n",
+    "state": "preparing",
+    "target_digest": "cdc67112b860992a61bc2d64ff6366efbb5365499c7034f73a3a8864891084d4"
+  },
+  "target_id": "proposition"
+}
