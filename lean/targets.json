@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-134910-B5B2-FaifmanPolterovichNeumannEigenvalueLogConcavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cdc67112b860992a61bc2d64ff6366efbb5365499c7034f73a3a8864891084d4",
+      "source": {
+        "revision": "a891b1a42f9bfdb06a3c8b44c4138c5b6dc2b1eb",
+        "path": "README.md",
+        "sha256": "b700b6fefe822e7bd87b7bfaf4611d23edc78ddc837c1b2d4eaa5e0830e91fb7",
+        "authors": [
+          "Dmitry Faifman",
+          "Iosif Polterovich"
+        ],
+        "locator": "§5.3 “The first nonzero Neumann eigenvalue”, Question 5.5, printed and PDF p. 39.",
+        "prior_credit": "Dmitry Faifman and Iosif Polterovich posed Question 5.5. Immediately after the question on p. 39 they write, “The example of the square shows that it need not be strictly log-concave.” Their observation concerns strict log-concavity.\nDmitry Faifman 与 Iosif Polterovich 提出问题 5.5，并在第 39 页紧接问句指出，方形的例子表明函数未必严格对数凹。这条评注针对严格性。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Is it true that $t\\mapsto\\mu_1(P^t K)$ is log-concave, whenever $K$ is a convex body and $P$ positive definite?\n\nFor every integer $n\\ge 1$, every convex body $K\\subseteq\\mathbb{R}^n$, and every real symmetric positive definite $n\\times n$ matrix $P$, does the following inequality hold for all $t_0,t_1\\in\\mathbb{R}$ and all $s\\in[0,1]$?\n\n$$\n\\log\\mu_1(P^{(1-s)t_0+s t_1}K)\\ge (1-s)\\log\\mu_1(P^{t_0}K)+s\\log\\mu_1(P^{t_1}K).\n$$",
+          "title": "Log-concavity of the first nonzero Neumann eigenvalue under positive definite deformations (Faifman–Polterovich, Question 5.5)",
+          "value": "The question asks whether the first positive Neumann eigenvalue of every convex body is log-concave along every positive definite deformation. A proof or a counterexample to the quantified inequality answers the question."
+        },
+        "zh": {
+          "statement": "若 $K$ 是凸体且 $P$ 是正定矩阵，函数 $t\\mapsto\\mu_1(P^t K)$ 是否对数凹？\n\n对每个正整数 $n\\ge 1$、每个凸体 $K\\subseteq\\mathbb{R}^n$、每个 $n\\times n$ 实对称正定矩阵 $P$、任意 $t_0,t_1\\in\\mathbb{R}$ 和任意 $s\\in[0,1]$，下式是否成立？\n\n$$\n\\log\\mu_1(P^{(1-s)t_0+s t_1}K)\\ge (1-s)\\log\\mu_1(P^{t_0}K)+s\\log\\mu_1(P^{t_1}K).\n$$",
+          "title": "正定变形下首个非零 Neumann 特征值的对数凹性（Faifman–Polterovich 问题 5.5）",
+          "value": "本问询问任意凸体的首个正 Neumann 特征值沿任意正定变形是否对数凹。证明全称不等式或给出反例均可回答原问。"
+        }
+      }
+    }
+  }
 }
