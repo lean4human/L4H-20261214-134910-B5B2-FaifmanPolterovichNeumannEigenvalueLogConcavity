@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "cdc67112b860992a61bc2d64ff6366efbb5365499c7034f73a3a8864891084d4",
-      "source": {
-        "revision": "a891b1a42f9bfdb06a3c8b44c4138c5b6dc2b1eb",
-        "path": "README.md",
-        "sha256": "b700b6fefe822e7bd87b7bfaf4611d23edc78ddc837c1b2d4eaa5e0830e91fb7",
-        "authors": [
-          "Dmitry Faifman",
-          "Iosif Polterovich"
-        ],
-        "locator": "§5.3 “The first nonzero Neumann eigenvalue”, Question 5.5, printed and PDF p. 39.",
-        "prior_credit": "Dmitry Faifman and Iosif Polterovich posed Question 5.5. Immediately after the question on p. 39 they write, “The example of the square shows that it need not be strictly log-concave.” Their observation concerns strict log-concavity.\nDmitry Faifman 与 Iosif Polterovich 提出问题 5.5，并在第 39 页紧接问句指出，方形的例子表明函数未必严格对数凹。这条评注针对严格性。"
-      },
       "reading": {
         "en": {
           "statement": "Is it true that $t\\mapsto\\mu_1(P^t K)$ is log-concave, whenever $K$ is a convex body and $P$ positive definite?\n\nFor every integer $n\\ge 1$, every convex body $K\\subseteq\\mathbb{R}^n$, and every real symmetric positive definite $n\\times n$ matrix $P$, does the following inequality hold for all $t_0,t_1\\in\\mathbb{R}$ and all $s\\in[0,1]$?\n\n$$\n\\log\\mu_1(P^{(1-s)t_0+s t_1}K)\\ge (1-s)\\log\\mu_1(P^{t_0}K)+s\\log\\mu_1(P^{t_1}K).\n$$",
@@ -36,7 +23,44 @@
           "title": "正定变形下首个非零 Neumann 特征值的对数凹性（Faifman–Polterovich 问题 5.5）",
           "value": "本问询问任意凸体的首个正 Neumann 特征值沿任意正定变形是否对数凹。证明全称不等式或给出反例均可回答原问。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "维数一在题面和目标的范围内。t=0 给出原凸体，P=I 给出常值路径。s=0、s=1 或两个参数相等时凹性比较取等。方形例子也能在不同的参数上取等。",
+        "correspondence": {
+          "conclusion": "沿每个正定变形路径，首个正 Neumann 特征值的自然对数在全实轴上凹，凹性不等式允许等号。",
+          "correspondence": "谱定理给出矩阵量化的双向覆盖。正谱实幂定义线性同胚。凸域上的 Sobolev 延拓、光滑逼近和减均值给出 Rayleigh 测试空间的两向下确界比较。Lean 在全实轴上的两个非负且和为一的权重分别对应题面的 1−s 和 s。",
+          "definitions": "凸体是具有非空内部的紧凸集。取任意实对称正定矩阵的谱实幂作用于凸体，再取像的内部。以该域的均值零 Rayleigh 下确界表示首个正 Neumann 特征值。",
+          "hypotheses": "任意正整数维数、任意凸体、任意实对称正定矩阵以及任意两个实参数和闭单位区间内的插值权重。允许任意重心、任意正行列式和恒等矩阵。",
+          "reviewer": "site-review-A6tcoptx7W6bjK2_DHG9uD3j2SkAuGGXnKCYUB0JKrM",
+          "scope": "本地冻结稿、登记快照、生产实施件和指定版本论文的静态语义及归功核对。开放记录的证据日期为论文第二版发布日期。审计判断的是题面和登记目标的对应关系。",
+          "source_statement": "Dmitry Faifman 和 Iosif Polterovich 合著论文 The Faber–Krahn position of convex bodies and Gaussian measure inequalities，arXiv:2607.21539v2，2026 年 8 月 5 日，§5.3 问题 5.5，印刷及 PDF 第 39 页。冻结 README 第 5 行转写原问，第 7–11 行展开它的量词与不等式。https://arxiv.org/pdf/2607.21539v2#page=39"
+        },
+        "dependencies": "冻结目标导入 Mathlib。语义对应使用实对称矩阵谱定理、正实数幂、欧氏坐标微分及 Lebesgue 测度，以及有界连通 Lipschitz 域上的 Sobolev 延拓、光滑逼近、Poincaré 不等式、紧嵌入和弱 Neumann 谱的变分表征。",
+        "domains": "Fin n → ℝ 逐坐标表示正整数维实欧氏空间。K 为全维紧凸集，U 为实正交方阵，d 为所有分量均正的实特征值向量。对任意实数 t，正定谱幂像的内部是有界连通的 Lipschitz 域。",
+        "evidence": {
+          "audit_sha256": "f20223b5961085f8531a43b4c1244086672ab9754ae439108b49e9dc35ef8d83",
+          "owner_pull_request": 1,
+          "proposal_sha256": "08833f5cdceedd2c72b5d103000e9f66e4fe2c5acd6a0d4b4344417a3115170a"
+        },
+        "nonvacuity": "单位闭立方体和单位矩阵在每个正维数都满足假设。任取一个坐标，减去它在变形域上的平均值可得到正平方质量的 C¹ 测试函数。区间长度按标量伸缩时，首个正特征值的对数为仿射函数。",
+        "preparer": "site-publication-a891b1a42f9bfdb06a3c8b44c4138c5b6dc2b1eb",
+        "reviewer": "site-review-A6tcoptx7W6bjK2_DHG9uD3j2SkAuGGXnKCYUB0JKrM",
+        "source_sha256": "b700b6fefe822e7bd87b7bfaf4611d23edc78ddc837c1b2d4eaa5e0830e91fb7",
+        "target_digest": "cdc67112b860992a61bc2d64ff6366efbb5365499c7034f73a3a8864891084d4"
+      },
+      "source": {
+        "authors": [
+          "Dmitry Faifman",
+          "Iosif Polterovich"
+        ],
+        "locator": "§5.3 “The first nonzero Neumann eigenvalue”, Question 5.5, printed and PDF p. 39.",
+        "path": "README.md",
+        "prior_credit": "Dmitry Faifman and Iosif Polterovich posed Question 5.5. Immediately after the question on p. 39 they write, “The example of the square shows that it need not be strictly log-concave.” Their observation concerns strict log-concavity.\nDmitry Faifman 与 Iosif Polterovich 提出问题 5.5，并在第 39 页紧接问句指出，方形的例子表明函数未必严格对数凹。这条评注针对严格性。",
+        "revision": "a891b1a42f9bfdb06a3c8b44c4138c5b6dc2b1eb",
+        "sha256": "b700b6fefe822e7bd87b7bfaf4611d23edc78ddc837c1b2d4eaa5e0830e91fb7"
+      },
+      "state": "ready",
+      "target_digest": "cdc67112b860992a61bc2d64ff6366efbb5365499c7034f73a3a8864891084d4"
     }
   }
 }
